@@ -2,4 +2,4 @@
 <br>
 
 
-<img width="1524" height="1132" alt="diagrama_de_classes" src="https://github.com/user-attachments/assets/33341370-514b-4ff3-adb7-b2313eca1cb5" />
+<img width="1525" height="1054" alt="diagrama_de_classes" src="https://github.com/user-attachments/assets/f688fee7-414f-4f57-84ee-a8cd10f7053b" />
