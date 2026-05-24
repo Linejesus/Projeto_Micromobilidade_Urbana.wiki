@@ -1,7 +1,8 @@
 ## Diagrama de Casos de Uso
 <br>
 
-<img width="1042" height="1581" alt="diagrama_casos_uso_mobilidade" src="https://github.com/user-attachments/assets/7f9fb93f-4782-4232-92ca-a03bd22b6ca7" />
+<img width="976" height="1581" alt="diagrama_casos_uso_mobilidade" src="https://github.com/user-attachments/assets/b2ec4c20-fa7e-4c6a-925a-86ed1787a047" />
+
 
 
 <br><br><br>
@@ -12,10 +13,10 @@
 | Identificação | UC 01 – Cadastrar novos veículos |
 |---------------|-----------------------|
 | Função | Permitir que o administrador registre um novo veículo (bicicleta ou patinete elétrico) no sistema para disponibilização na frota. |
-| Atores | Administrador, API de Geolocalização e API do Veículo |
+| Atores | Administrador |
 | Pré-condição | O sistema deve estar disponível para uso. |
 | Pós-condição | O sistema deve disponibilizar os veículos cadastrados. |
-| Fluxo principal | 1. O administrador acessa a funcionalidade “Cadastrar Veículo”.<br>2. O sistema exibe um formulário solicitando o modelo (patinete ou bicicleta), QR Code, velocidade máxima e o munícipio de operação.<br>3. O administrador preenche as informações obrigatórias.<br>4. O administrador confirma o envio.<br>5. O sistema valida as informações.<br>6. O sistema consulta a API de Geolocalização para obter os dados de localização do veículo.<br>7. O sistema consulta a API do Veículo para obter os dados do firmware do veículo.<br>8. O sistema registra o veículo no banco de dados com status “Disponível”.<br>9. O sistema envia confirmação para o administrador. |
+| Fluxo principal | 1. O administrador acessa a funcionalidade “Cadastrar Veículo”.<br>2. O sistema exibe um formulário solicitando o modelo (patinete ou bicicleta), QR Code, velocidade máxima, bateria, latitude, longitude e munícipio de operação.<br>3. O administrador preenche as informações obrigatórias.<br>4. O administrador confirma o envio.<br>5. O sistema valida as informações.<br>6. O sistema registra o veículo no banco de dados com status “Disponível”.<br>7. O sistema envia confirmação para o administrador. |
 | Fluxo Alternativo |  |
 | Fluxo Exceção | 5a. Se o administrador não preencher os campos obrigatórios, o sistema exibe mensagem de erro destacando os campos faltantes. O fluxo retorna ao passo 2 do fluxo principal. |
 
@@ -25,10 +26,10 @@
 | Identificação | UC 02 – Gerenciar zonas de estacionamento |
 |---------------|-------------------------|
 | Função | Permite que os administradores gerenciem as zonas de estacionamento. |
-| Atores | Administrador e API de Geolocalização |
+| Atores | Administrador |
 | Pré-condição | O sistema deve estar disponível para uso. |
 | Pós-condição | O sistema deve disponibilizar as zonas de estacionamento atualizadas. |
-| Fluxo principal | 1. O administrador acessa a funcionalidade “Gerenciar Zonas de Estacionamento”.<br>2. O sistema exibe a lista de zonas já cadastradas.<br>3. O administrador seleciona a ação desejada: “Cadastrar Zona”, “Editar Zona” ou “Remover Zona”.<br>3a. Se o administrador selecionar a opção “Cadastrar Zona”, o sistema exibe um formulário solicitando o tipo de zona (permitida, proibida, alta demanda, zona silenciosa), velocidade permitida, localização (cep, estado, cidade, bairro, rua, número), o administrador preenche os dados solicitados, e o sistema consulta a API de Geolocalização para obter as coordenadas da zona (latitude, longitude).<br>3b. Se o administrador selecionar a opção “Editar Zona”, o administrador escolhe a zona desejada, o sistema exibe os dados atuais da zona, e o administrador altera os dados.<br>3c. Se o administrador selecionar a opção “Remover Zona”, o administrador escolhe a zona desejada para a remoção.<br>4. O sistema solicita a confirmação da ação desejada.<br>5. O administrador confirma.<br>6. O sistema valida as informações.<br>7. O sistema executa a ação solicitada.<br>8. O sistema exibe a confirmação da ação realizada. |
+| Fluxo principal | 1. O administrador acessa a funcionalidade “Gerenciar Zonas de Estacionamento”.<br>2. O sistema exibe a lista de zonas já cadastradas.<br>3. O administrador seleciona a ação desejada: “Cadastrar Zona”, “Editar Zona” ou “Remover Zona”.<br>3a. Se o administrador selecionar a opção “Cadastrar Zona”, o sistema exibe um formulário solicitando o tipo de zona (permitida, proibida, alta demanda, zona silenciosa), velocidade permitida, localização (cep, estado, cidade, bairro, rua, número, latitude, longitude).<br>3b. Se o administrador selecionar a opção “Editar Zona”, o administrador escolhe a zona desejada, o sistema exibe os dados atuais da zona, e o administrador altera os dados.<br>3c. Se o administrador selecionar a opção “Remover Zona”, o administrador escolhe a zona desejada para a remoção.<br>4. O sistema solicita a confirmação da ação desejada.<br>5. O administrador confirma.<br>6. O sistema valida as informações.<br>7. O sistema executa a ação solicitada.<br>8. O sistema exibe a confirmação da ação realizada. |
 | Fluxo Alternativo | |
 | Fluxo Exceção | 6a. Se o administrador não preencher os campos obrigatórios, o sistema exibe mensagem de erro destacando os campos faltantes. O fluxo retorna ao passo 2 do fluxo principal. |
 
@@ -53,8 +54,8 @@
 | Função | Permite que o usuário acesse o sistema, possibilitando que reserve e desbloqueie veículos. |
 | Atores | Usuário |
 | Pré-condição | O usuário deve estar cadastrado no sistema. |
-| Pós-condição | O usuário pode acessar as funcionalidades de reserva e desbloqueio de veículos.. |
-| Fluxo principal | 1. O usuário acessa a funcionalidade "Logar-se".<br>2. O sistema apresenta um formulário solicitando e-mail e senha.<br>3. O usuário preenche os campos obrigatórios.<br>4. O usuário confirma o envio.<br>5. O sistema valida os dados.<br>6. O sistema libera acesso às funcionalidades do sistema para o usuário |
+| Pós-condição | O usuário pode acessar as funcionalidades de reserva e desbloqueio de veículos. |
+| Fluxo principal | 1. O usuário acessa a funcionalidade "Logar-se".<br>2. O sistema apresenta um formulário solicitando e-mail e senha.<br>3. O usuário preenche os campos obrigatórios.<br>4. O usuário confirma o envio.<br>5. O sistema valida os dados.<br>6. O sistema libera acesso às funcionalidades do sistema para o usuário. |
 | Fluxo Alternativo |  |
 | Fluxo Exceção | 5a. Se algum campo obrigatório não for preenchido, o sistema exibe mensagem de erro solicitando o preenchimento correto dos dados.<br><br>5b. Se o e-mail ou senha estiver incorreto, o sistema exibe uma mensagem de erro informando falha no login.<br><br>5c. Se o usuário não possuir cadastro no sistema, o sistema exibe a opção “Cadastrar-se”. |
 
@@ -105,7 +106,7 @@
 | Função | Permite que o usuário finalize a utilização do veículo. |
 | Atores | Usuário e API de Pagamento |
 | Pré-condição | O veículo deve estar desbloqueado e em uso. |
-| Pós-condição | A viagem é finalizada e o veículo retorna ao status “Disponível". |
+| Pós-condição | A viagem é finalizada e o veículo retorna ao status "Disponível". |
 | Fluxo principal | 1. O usuário acessa a funcionalidade “Encerrar Viagem”.<br>2. O sistema verifica a localização do veículo.<br>3. O sistema calcula o valor total da viagem e exibe o valor ao usuário.<br>4. O sistema exibe as opções de pagamento.<br>5. O usuário seleciona a forma de pagamento “Cartão de Crédito”.<br>6. O usuário informa os dados do cartão de crédito.<br>7. O usuário confirma o pagamento.<br>8. A API de pagamento processa a transação.<br>9. O sistema confirma o pagamento<br>10. O sistema finaliza a viagem e altera o status do veículo para “Disponível”. |
 | Fluxo Alternativo | 2a. Se o veículo for estacionado em uma estação de alta demanda, o sistema concede créditos para a próxima viagem do usuário. O fluxo retorna para o passo 3 do fluxo principal.<br><br>5a. Se o usuário selecionar “Pix”, o sistema exibe um QR Code e um código de transação. O fluxo retorna para o passo 8 do fluxo principal. |
 | Fluxo Exceção | 2b. Se o veículo estiver fora da zona permitida, o sistema exibe mensagem de erro, impede o encerramento da viagem e indica a área permitida mais próxima.<br><br>8a. Se o pagamento do cliente falhar ou não for autorizado, o sistema exibe mensagem de erro informando que o pagamento não foi concluído. O fluxo retorna ao passo 4 do fluxo principal. |
