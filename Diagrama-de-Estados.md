@@ -2,4 +2,5 @@
 <br>
 
 
-<img width="812" height="3211" alt="diagrama_de_estados" src="https://github.com/user-attachments/assets/e6baff4b-7af5-4563-a741-d1932a8a51fb" />
+<img width="826" height="3431" alt="diagrama_de_estados" src="https://github.com/user-attachments/assets/24610bfb-bbca-4f9c-8845-d14cde133c7d" />
+
